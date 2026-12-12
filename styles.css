@@ -1,0 +1,330 @@
+/* Variables de Color - Regla 60-30-10 */
+:root {
+    --bg-bone: #FAF8F5;        /* 60% Blanco Hueso (Fondo principal) */
+    --surface-yellow: #FFF3CD; /* 30% Amarillo Suave (Tarjetas, contenedores) */
+    --yellow-border: #FDE68A;  /* Borde sutil amarillo */
+    --accent-green: #34D399;   /* 10% Verde Claro (Botones principales, acentos) */
+    --accent-green-hover: #10B981;
+    --text-dark: #1E293B;      /* Alto contraste para lectura fácil */
+    --text-muted: #475569;
+    --white: #FFFFFF;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body {
+    background-color: var(--bg-bone);
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+/* Navegación */
+.navbar {
+    background-color: var(--surface-yellow);
+    border-bottom: 3px solid var(--yellow-border);
+    padding: 1rem 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.logo-icon {
+    font-size: 1.8rem;
+}
+
+nav {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.tab-btn {
+    background-color: var(--bg-bone);
+    border: 2px solid var(--text-dark);
+    color: var(--text-dark);
+    padding: 0.6rem 1.2rem;
+    border-radius: 999px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.tab-btn.active, .tab-btn:hover {
+    background-color: var(--accent-green);
+    border-color: var(--text-dark);
+}
+
+/* Contenedor Principal */
+.container {
+    max-width: 1100px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+}
+
+.view-section {
+    display: none;
+    animation: fadeIn 0.3s ease;
+}
+
+.view-section.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Banners y Tarjetas (30% Amarillo Suave) */
+.hero-banner {
+    background-color: var(--surface-yellow);
+    border: 2px solid var(--yellow-border);
+    border-radius: 16px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+}
+
+.hero-banner h2 {
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+}
+
+.points-pill {
+    display: inline-block;
+    margin-top: 1rem;
+    background-color: var(--bg-bone);
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    border: 2px solid var(--accent-green);
+}
+
+.grid-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.card {
+    background-color: var(--surface-yellow);
+    border: 2px solid var(--yellow-border);
+    border-radius: 16px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.badge {
+    align-self: flex-start;
+    background-color: var(--bg-bone);
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+/* Barra de progreso */
+.progress-bar {
+    background-color: var(--bg-bone);
+    border-radius: 999px;
+    height: 24px;
+    overflow: hidden;
+    border: 1px solid var(--text-dark);
+}
+
+.progress-fill {
+    background-color: var(--accent-green);
+    height: 100%;
+    font-size: 0.8rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    padding-left: 10px;
+}
+
+/* Botones Principales (10% Verde Claro) */
+.btn-primary {
+    background-color: var(--accent-green);
+    color: var(--text-dark);
+    border: 2px solid var(--text-dark);
+    padding: 0.75rem 1.2rem;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-primary:hover {
+    background-color: var(--accent-green-hover);
+}
+
+/* Formulario Familias */
+.form-box {
+    background-color: var(--surface-yellow);
+    padding: 1.5rem;
+    border-radius: 16px;
+    border: 2px solid var(--yellow-border);
+}
+
+.form-box form {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+    flex-wrap: wrap;
+}
+
+.form-box input {
+    flex: 1;
+    min-width: 220px;
+    padding: 0.75rem;
+    border-radius: 10px;
+    border: 2px solid var(--text-dark);
+    background-color: var(--bg-bone);
+    font-size: 1rem;
+}
+
+.feedback-msg {
+    margin-top: 0.75rem;
+    font-weight: 700;
+    color: #065F46;
+}
+
+/* =========================================
+   PANTALLA 3: MODO SIMPLE / ACCESIBLE
+   ========================================= */
+.accessible-header {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.accessible-header h2 {
+    font-size: 2.2rem;
+}
+
+.accessible-header p {
+    font-size: 1.25rem;
+}
+
+/* Micrófono */
+.mic-container {
+    background-color: var(--surface-yellow);
+    border: 3px solid var(--text-dark);
+    border-radius: 20px;
+    padding: 1.5rem;
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.mic-button {
+    background-color: var(--accent-green);
+    color: var(--text-dark);
+    border: 3px solid var(--text-dark);
+    border-radius: 50px;
+    padding: 1.2rem 2.5rem;
+    font-size: 1.5rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    box-shadow: 0 4px 0 var(--text-dark);
+}
+
+.mic-button.listening {
+    background-color: #FCA5A5; /* Rojo suave indicando grabación */
+    animation: pulse 1.2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.03); }
+    100% { transform: scale(1); }
+}
+
+.mic-icon {
+    font-size: 2rem;
+}
+
+.voice-box {
+    margin-top: 1.2rem;
+    background-color: var(--bg-bone);
+    border: 2px dashed var(--text-dark);
+    border-radius: 12px;
+    padding: 1rem;
+    font-size: 1.3rem;
+    font-weight: 600;
+    min-height: 60px;
+}
+
+/* Cuadrícula de 4 Botones Grandes */
+.simple-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+}
+
+.big-action-btn {
+    background-color: var(--surface-yellow);
+    border: 3px solid var(--text-dark);
+    border-radius: 20px;
+    padding: 2rem 1rem;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--text-dark);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    box-shadow: 0 5px 0 var(--text-dark);
+    transition: transform 0.1s, background-color 0.2s;
+}
+
+.big-action-btn:hover, .big-action-btn:focus {
+    background-color: var(--accent-green);
+    outline: 4px solid var(--text-dark);
+}
+
+.big-action-btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 1px 0 var(--text-dark);
+}
+
+.big-icon {
+    font-size: 3rem;
+}
+
+.simple-alert {
+    margin-top: 1.5rem;
+    padding: 1.2rem;
+    background-color: var(--accent-green);
+    border: 3px solid var(--text-dark);
+    border-radius: 12px;
+    font-size: 1.3rem;
+    font-weight: 700;
+    text-align: center;
+    display: none;
+}
+
+@media (max-width: 650px) {
+    .simple-grid {
+        grid-template-columns: 1fr;
+    }
+}
